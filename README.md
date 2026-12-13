@@ -6,20 +6,35 @@ Turn a screen recording and your narration into bug context a coding agent can r
 
 ## Try it in a minute
 
-[Download the source ZIP](https://github.com/PatrykDIA/reprocast/releases/download/v0.2.0/reprocast-0.2.0-source.zip) and extract it. From the folder containing `package.json`, run these commands with Node.js 22.13 or later. No API key, microphone or npm install is needed.
+With Node.js 22.13 or later, install [Reprocast from npm](https://www.npmjs.com/package/reprocast) and try a fictional bug. No API key or microphone is needed.
+
+```sh
+npm install -g reprocast@0.2.0
+reprocast pack --notes "The heart resets after refresh" --format markdown
+reprocast serve
+```
+
+`pack` prints a Markdown report from your note. With the server running, open [the local workspace](http://127.0.0.1:4317/) to watch the synthetic recording and explore a prewritten report. Stop the server with Ctrl+C.
+
+<details>
+<summary>Run the example from source or a downloaded archive</summary>
+
+[Download the source ZIP](https://github.com/PatrykDIA/reprocast/releases/download/v0.2.0/reprocast-0.2.0-source.zip) and extract it. From the folder containing `package.json`, run these commands to include recording metadata without installing the CLI.
 
 ```sh
 node bin/repro.mjs pack public/sample.webm --no-transcribe --notes "The heart resets after refresh" --format markdown
 node bin/repro.mjs serve
 ```
 
-The first command prints the note and recording metadata. It leaves the video bytes on your machine. Open [the local workspace](http://127.0.0.1:4317/) to watch the synthetic bug and explore a prewritten report. Stop the server with Ctrl+C.
+The first command prints the note and recording metadata. It leaves the video bytes on your machine.
 
-**Prefer a global CLI?** Download [reprocast-0.2.0.tgz](https://github.com/PatrykDIA/reprocast/releases/download/v0.2.0/reprocast-0.2.0.tgz) and run `npm install -g ./reprocast-0.2.0.tgz` in the download folder. You can then use `reprocast` in place of `node bin/repro.mjs`.
+To install from the GitHub release, download [reprocast-0.2.0.tgz](https://github.com/PatrykDIA/reprocast/releases/download/v0.2.0/reprocast-0.2.0.tgz) and run `npm install -g ./reprocast-0.2.0.tgz` in the download folder.
+
+</details>
 
 ## Share a reviewed snapshot with Codex
 
-From a source checkout, create a JSON snapshot and preview a notes-only snapshot. The CLI and stdio MCP server have no runtime npm dependencies.
+The CLI and stdio MCP server have no runtime npm dependencies. The examples below use a source checkout. With the global CLI installed, replace `node bin/repro.mjs` with `reprocast` and select a source file in your own project.
 
 ```sh
 node bin/repro.mjs pack --notes "Saved destinations disappear on refresh" --repo . --file src/demo.mjs -o bug.json
