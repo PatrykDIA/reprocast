@@ -1,10 +1,25 @@
 # Reprocast
 
-Capture a bug, transcribe the narration locally, and hand one reviewed snapshot to a coding agent over MCP. Reprocast also includes a web workspace and optional OpenAI analysis for visual evidence, structured issues and proposed fixes.
+Turn a screen recording and your narration into bug context a coding agent can read. Transcribe speech locally, select source files, then review one snapshot before sharing it over MCP.
+
+[Watch the 26-second demo](https://github.com/PatrykDIA/reprocast/releases/download/v0.2.0/reprocast-demo.mp4) · [Inspect the example on GitHub](docs/try.md) · [Download v0.2.0](https://github.com/PatrykDIA/reprocast/releases/tag/v0.2.0)
 
 ## Try it in a minute
 
-Use Node.js 22.13 or later. The core CLI and stdio MCP server have no runtime npm dependencies. Run these commands from a source checkout. If you installed a release package, replace `node bin/repro.mjs` with `reprocast`.
+[Download the source ZIP](https://github.com/PatrykDIA/reprocast/releases/download/v0.2.0/reprocast-0.2.0-source.zip) and extract it. From the folder containing `package.json`, run these commands with Node.js 22.13 or later. No API key, microphone or npm install is needed.
+
+```sh
+node bin/repro.mjs pack public/sample.webm --no-transcribe --notes "The heart resets after refresh" --format markdown
+node bin/repro.mjs serve
+```
+
+The first command prints the note and recording metadata. It leaves the video bytes on your machine. Open [the local workspace](http://127.0.0.1:4317/) to watch the synthetic bug and explore a prewritten report. Stop the server with Ctrl+C.
+
+**Prefer a global CLI?** Download [reprocast-0.2.0.tgz](https://github.com/PatrykDIA/reprocast/releases/download/v0.2.0/reprocast-0.2.0.tgz) and run `npm install -g ./reprocast-0.2.0.tgz` in the download folder. You can then use `reprocast` in place of `node bin/repro.mjs`.
+
+## Share a reviewed snapshot with Codex
+
+From a source checkout, create a JSON snapshot and preview a notes-only snapshot. The CLI and stdio MCP server have no runtime npm dependencies.
 
 ```sh
 node bin/repro.mjs pack --notes "Saved destinations disappear on refresh" --repo . --file src/demo.mjs -o bug.json
