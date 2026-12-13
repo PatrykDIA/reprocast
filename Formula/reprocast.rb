@@ -1,8 +1,8 @@
 class Reprocast < Formula
   desc "Capture, transcribe, and share bug evidence with coding agents over MCP"
   homepage "https://github.com/PatrykDIA/reprocast"
-  url "https://github.com/PatrykDIA/reprocast/releases/download/v0.2.0/reprocast-0.2.0.tgz"
-  sha256 "909660aa6008399c213ceb870a0fbb5203883c10924c16f5b97f0f462982bf53"
+  url "https://github.com/PatrykDIA/reprocast/releases/download/v0.3.0/reprocast-0.3.0.tgz"
+  sha256 "a8d6639f40804f67772c5ccf8796e7acccff3a36f9275355880a6b41104f1a84"
   license "MIT"
 
   depends_on "node"

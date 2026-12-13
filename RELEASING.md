@@ -2,6 +2,10 @@
 
 The CLI, web app and MCP server ship together. Set the release version once in `package.json`. The CLI, MCP server and Python wheel builder all read that value. The bug pack schema and MCP protocol have independent versions. The commands below use 0.3.0.
 
+## Refresh the browser demo
+
+GitHub Pages serves the `docs` directory on `main`. After changing the sample, shared modules or demo, run `node scripts/build-demo.mjs --pages` and review the generated files before committing. Keep private material out of this public directory. The test suite checks that the published files match the source.
+
 ## Verify and build
 
 Start at the root of a clean checkout of the reviewed release commit with an empty or absent `dist` directory. Use Git, Node.js 22.13 or newer and a compatible npm CLI. For the Python launcher, use Python 3.10+ with pip, setuptools 77 or newer, wheel and Twine. The builder stages the runtime in a temporary directory and builds offline.

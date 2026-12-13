@@ -2,11 +2,11 @@
 
 Turn a screen recording and your narration into bug context a coding agent can read. Transcribe speech locally, select source files, then review one snapshot before sharing it over MCP.
 
-**[Try the interactive demo](https://reprocast-demo.patryk2igielski.chatgpt.site)** · [Watch the 26-second video](https://github.com/PatrykDIA/reprocast/releases/download/v0.2.0/reprocast-demo.mp4) · [Download the latest release](https://github.com/PatrykDIA/reprocast/releases/latest)
+**[Try the interactive demo](https://patrykdia.github.io/reprocast/)** · [Watch the 26-second video](https://github.com/PatrykDIA/reprocast/releases/download/v0.2.0/reprocast-demo.mp4) · [Download the latest release](https://github.com/PatrykDIA/reprocast/releases/latest)
 
 In the browser demo, save a place and reload the sample app. Inspect the two source files, try a simulated fix or export a JSON snapshot. Everything uses fictional data. No installation, recording or API key is needed. You can also [inspect the example on GitHub](docs/try.md).
 
-[Try the replacement test](https://reprocast-demo.patryk2igielski.chatgpt.site/#replacement). Replace Lago di Braies with Lake Misurina and compare the two reloads. Both show one saved place. Only one shows the right lake. [A reader on DEV](https://dev.to/learngloop/comment/3p4ac) suggested checking which item survived.
+[Try the replacement test](https://patrykdia.github.io/reprocast/#replacement). Replace Lago di Braies with Lake Misurina and compare the two reloads. Both show one saved place. Only one shows the right lake. [A reader on DEV](https://dev.to/learngloop/comment/3p4ac) suggested checking which item survived.
 
 [Share a field test](https://github.com/PatrykDIA/reprocast/issues/new?template=field-test.yml) with your browser or client, what you tried and the result. For a first patch, see [two small contributions](CONTRIBUTING.md#two-small-first-contributions).
 

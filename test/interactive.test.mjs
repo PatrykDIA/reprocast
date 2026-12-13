@@ -67,3 +67,28 @@ test('static build reuses the MCP fixture and only publishes the intended files'
   for(const [,id] of js.matchAll(/\$\('([\w-]+)'\)/g)) assert.ok(html.includes('id="'+id+'"'), id);
   for(const [,path] of html.matchAll(/(?:src|href)="\.\/([^"]+)"/g)) assert.ok(assets.includes(path),path);
 });
+
+test('GitHub Pages matches the current demo and resolves assets under /reprocast/', async t => {
+  const dir = await mkdtemp(join(tmpdir(),'reprocast-pages-'));
+  t.after(()=>rm(dir,{recursive:true,force:true}));
+  const root = fileURLToPath(new URL('../',import.meta.url));
+  execFileSync(process.execPath,[join(root,'scripts/build-demo.mjs'),'--pages',dir],{windowsHide:true});
+  const assets = ['demo.css','demo.js','icons.js','interaction.js','LICENSE','logo.svg','report.js','sample.js','sample.webm'];
+  const folder = join('assets','demo');
+  assert.deepEqual((await readdir(join(dir,folder))).sort(),[...assets].sort());
+  for (const file of ['.nojekyll','index.html',...assets.map(name=>join(folder,name))]) {
+    const expected = await readFile(join(dir,file));
+    const actual = await readFile(join(root,'docs',file));
+    const normalize = bytes => file.endsWith('.webm') ? bytes : bytes.toString().replaceAll('\r\n','\n');
+    assert.ok(expected.equals(actual) || normalize(expected) === normalize(actual),
+      'Rebuild ' + file + ' with node scripts/build-demo.mjs --pages');
+  }
+  const html = await readFile(join(dir,'index.html'),'utf8');
+  for (const [,url] of html.matchAll(/(?:src|href)="(\.\/[^"]+)"/g)) {
+    assert.ok(url === './assets/dolomites.png' || assets.some(name=>url === './assets/demo/'+name),url);
+    await readFile(join(root,'docs',url));
+  }
+  const js = await readFile(join(dir,folder,'demo.js'),'utf8');
+  for (const [,name] of js.matchAll(/from '\.\/([^']+)'/g)) assert.ok(assets.includes(name),name);
+  assert.ok((await readFile(join(dir,folder,'demo.css'),'utf8')).includes('../dolomites.png'));
+});

@@ -24,4 +24,5 @@ bug.json
 *.weba
 *.webm
 !public/sample.webm
+!docs/assets/demo/sample.webm
 *.bin
