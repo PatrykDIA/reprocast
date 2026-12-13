@@ -1,6 +1,6 @@
 {
   "name": "reprocast",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "MIT",
   "description": "Capture bugs, transcribe locally and give coding agents a reviewed snapshot over MCP.",
   "keywords": ["mcp", "codex", "cli", "bug-report", "whisper", "screen-recording"],

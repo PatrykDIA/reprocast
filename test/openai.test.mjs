@@ -65,6 +65,21 @@ test('small audio is passed directly with its correct MIME type', async () => {
   assert.equal(body.tools, undefined);
 });
 
+test('issue and fix prompts suggest item identity checks without adding hypothetical evidence', async () => {
+  const notes = 'My bookmarks reset after I refresh.';
+  for (const mode of ['issue', 'fix']) {
+    const { fetchImpl, calls } = mock({ status: 'completed', output: [message] });
+    const result = await analyze({ ...base, notes, mode, files: [], fetchImpl });
+    const { input, text } = JSON.parse(calls[0].body);
+    assert.match(input[0].content, /When a collection should persist, check item identity after reload/);
+    assert.match(input[0].content, /count unchanged.*replacement is present and the original is absent/);
+    assert.match(input[0].content, /hypothetical cases in tests and out of the observed evidence/);
+    assert.deepEqual(JSON.parse(input[1].content[0].text), { notes, files: [] });
+    assert.deepEqual(text.format.schema, reportSchema);
+    assert.deepEqual(result.evidence, report.evidence);
+  }
+});
+
 test('large audio uses an uploaded file and cleanup failure preserves the report', async () => {
   const media = { type: 'audio/webm', name: 'private.weba', data: Buffer.alloc(38 * 1024 * 1024) };
   const { fetchImpl, calls } = mock(

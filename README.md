@@ -2,9 +2,11 @@
 
 Turn a screen recording and your narration into bug context a coding agent can read. Transcribe speech locally, select source files, then review one snapshot before sharing it over MCP.
 
-**[Try the interactive demo](https://reprocast-demo.patryk2igielski.chatgpt.site)** · [Watch the 26-second video](https://github.com/PatrykDIA/reprocast/releases/download/v0.2.0/reprocast-demo.mp4) · [Download v0.2.0](https://github.com/PatrykDIA/reprocast/releases/tag/v0.2.0)
+**[Try the interactive demo](https://reprocast-demo.patryk2igielski.chatgpt.site)** · [Watch the 26-second video](https://github.com/PatrykDIA/reprocast/releases/download/v0.2.0/reprocast-demo.mp4) · [Download the latest release](https://github.com/PatrykDIA/reprocast/releases/latest)
 
 In the browser demo, save a place and reload the sample app. Inspect the two source files, try a simulated fix or export a JSON snapshot. Everything uses fictional data. No installation, recording or API key is needed. You can also [inspect the example on GitHub](docs/try.md).
+
+[Try the replacement test](https://reprocast-demo.patryk2igielski.chatgpt.site/#replacement). Replace Lago di Braies with Lake Misurina and compare the two reloads. Both show one saved place. Only one shows the right lake. [A reader on DEV](https://dev.to/learngloop/comment/3p4ac) suggested checking which item survived.
 
 [Share a field test](https://github.com/PatrykDIA/reprocast/issues/new?template=field-test.yml) with your browser or client, what you tried and the result. For a first patch, see [two small contributions](CONTRIBUTING.md#two-small-first-contributions).
 
@@ -13,7 +15,7 @@ In the browser demo, save a place and reload the sample app. Inspect the two sou
 With Node.js 22.13 or later, install [Reprocast from npm](https://www.npmjs.com/package/reprocast) and try a fictional bug. No API key or microphone is needed.
 
 ```sh
-npm install -g reprocast@0.2.0
+npm install -g reprocast
 reprocast pack --notes "The heart resets after refresh" --format markdown
 reprocast serve
 ```
@@ -23,7 +25,7 @@ reprocast serve
 <details>
 <summary>Run the example from source or a downloaded archive</summary>
 
-[Download the source ZIP](https://github.com/PatrykDIA/reprocast/releases/download/v0.2.0/reprocast-0.2.0-source.zip) and extract it. From the folder containing `package.json`, run these commands to include recording metadata without installing the CLI.
+Download the source ZIP from the [latest release](https://github.com/PatrykDIA/reprocast/releases/latest) and extract it. From the folder containing `package.json`, run these commands to include recording metadata without installing the CLI.
 
 ```sh
 node bin/repro.mjs pack public/sample.webm --no-transcribe --notes "The heart resets after refresh" --format markdown
@@ -32,7 +34,7 @@ node bin/repro.mjs serve
 
 The first command prints the note and recording metadata. It leaves the video bytes on your machine.
 
-To install from the GitHub release, download [reprocast-0.2.0.tgz](https://github.com/PatrykDIA/reprocast/releases/download/v0.2.0/reprocast-0.2.0.tgz) and run `npm install -g ./reprocast-0.2.0.tgz` in the download folder.
+To install the v0.3.0 archive from [GitHub Releases](https://github.com/PatrykDIA/reprocast/releases), download `reprocast-0.3.0.tgz` and run `npm install -g ./reprocast-0.3.0.tgz` in the download folder.
 
 </details>
 

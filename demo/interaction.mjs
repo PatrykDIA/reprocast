@@ -13,3 +13,18 @@ export function transition(state, action) {
 export function selectFiles(pack, selected) {
   return { ...pack, files:pack.files.filter(f=>selected.has(f.path)) };
 }
+
+export const places = { braies:'Lago di Braies', misurina:'Lake Misurina' };
+
+export function checkReplacement(previous, selected, replayStale) {
+  if (!Object.hasOwn(places,previous) || !Object.hasOwn(places,selected))
+    throw new TypeError('Unknown sample destination');
+  const snapshot = JSON.stringify([previous]);
+  const updated = JSON.stringify([selected]);
+  const afterReload = JSON.parse(replayStale ? snapshot : updated);
+  return {
+    afterReload,
+    countCorrect: afterReload.length === 1,
+    identityCorrect: afterReload.length === 1 && afterReload[0] === selected
+  };
+}

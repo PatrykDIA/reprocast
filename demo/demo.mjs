@@ -1,7 +1,7 @@
 import { icon } from './icons.mjs';
 import { toMarkdown } from './report.mjs';
 import { demoPack, demoReport } from './sample.mjs';
-import { selectFiles, transition } from './interaction.mjs';
+import { checkReplacement, places, selectFiles, transition } from './interaction.mjs';
 
 const $ = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
@@ -140,7 +140,23 @@ $('download').onclick=()=>{
   link.remove();
   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
 };
+let ranReplacement=false;
+function compare(stale, run) {
+  ranReplacement=run;
+  $('stale').setAttribute('aria-pressed',String(stale));
+  $('fresh').setAttribute('aria-pressed',String(!stale));
+  const result=checkReplacement('braies','misurina',stale);
+  $('item').textContent=run?places[result.afterReload[0]]:places.braies;
+  $('quantity').textContent=run?(result.countCorrect?'Pass · 1 saved':'Fail · wrong count'):'Ready';
+  $('identity').textContent=run?(result.identityCorrect?'Pass · correct place':'Fail · stale place'):'Ready';
+  $('quantity').dataset.pass=run?String(result.countCorrect):'';
+  $('identity').dataset.pass=run?String(result.identityCorrect):'';
+}
+$('stale').onclick=()=>compare(true, ranReplacement);
+$('fresh').onclick=()=>compare(false, ranReplacement);
+$('swap').onclick=()=>compare($('stale').getAttribute('aria-pressed')==='true', true);
 $('reset').onclick=()=>{
+  compare(true,false);
   interact('reset');showClip(false);
   if(movie.readyState)movie.currentTime=0;
   for(const box of all('#pick input')){box.checked=true;chosen.add(box.value);}

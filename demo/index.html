@@ -62,6 +62,7 @@
         <div class="outcome"><h3 data-icon="check">Expected</h3><p id="expected"></p></div>
         <div class="outcome actual"><h3 data-icon="fail">Actual</h3><p id="actual"></p></div>
         <button id="inspect" data-icon="code" class="link">Inspect the cause and test a fix</button>
+        <a class="link" id="skip-check" href="#replacement" data-icon="list">Try the count-only regression test</a>
       </div>
       <div class="detail" id="source" hidden>
         <h3>What survives a reload?</h3><p>The module creates a fresh Set each time it loads. Saving changes the set in memory. A reload discards it.</p>
@@ -78,13 +79,28 @@
       <p class="caption" id="origin">Prewritten example from the recording. No live AI calls.</p>
     </section>
   </div>
+  <section class="panel lab" id="replacement" tabindex="-1" aria-labelledby="lab-title">
+    <h2 id="lab-title">Can a count of one hide the wrong place?</h2>
+    <p>In this separate simulation, Lago di Braies is already saved. Replace it with Lake Misurina and compare two ways of reloading the saved list.</p>
+    <div class="variants" role="group" aria-label="Saved list simulation">
+      <button class="light" id="stale" aria-pressed="true">Stale list</button>
+      <button class="light" id="fresh" aria-pressed="false">Updated list</button>
+      <button class="primary" id="swap" data-icon="reset">Replace and reload</button>
+    </div>
+    <div id="results" role="status" aria-live="polite" aria-atomic="true">
+      <div>Saved list<strong id="item">Lago di Braies</strong></div>
+      <div>Count check<strong id="quantity">Ready</strong></div>
+      <div>Identity check<strong id="identity">Ready</strong></div>
+    </div>
+    <p>Inspired by <a class="link" href="https://dev.to/learngloop/comment/3p4ac">learngloop’s feedback on DEV</a>. The test must find Lake Misurina and exclude Lago di Braies after reload.</p>
+  </section>
   <div class="feedback"><div><h2>How did the demo work for you?</h2><p>Tell us what you tried, what happened and where you got stuck. Share only the fictional sample.</p></div>
     <a class="primary" id="feedback" href="https://github.com/PatrykDIA/reprocast/issues/new?template=field-test.yml" data-icon="message">Give feedback</a></div>
 </main>
 <footer class="wrap"><span>No upload or microphone required. The landscape is AI-generated.</span><a href="https://github.com/PatrykDIA/reprocast/blob/main/CONTRIBUTING.md">Contribute</a></footer>
 <dialog id="guide" aria-labelledby="guideTitle"><div class="row"><h2 id="guideTitle">Use Reprocast locally</h2><button class="light" id="close" aria-label="Close" data-icon="close"></button></div>
 <p>Install with Node.js 22.13 or later.</p>
-<pre>npm install -g reprocast@0.2.0</pre>
+<pre>npm install -g reprocast</pre>
 <p>Run the same example with your MCP client, or connect the JSON you downloaded.</p>
 <pre>reprocast mcp --demo</pre><pre>reprocast mcp --input reprocast.json</pre>
 <p>These commands start a stdio server. Your client may send the snapshot to its model provider.</p>

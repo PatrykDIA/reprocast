@@ -5,7 +5,7 @@ import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { transition, selectFiles } from '../demo/interaction.mjs';
+import { checkReplacement, transition, selectFiles } from '../demo/interaction.mjs';
 import { demoPack, validatePack } from '../src/pack.mjs';
 import { demoReport } from '../src/demo.mjs';
 
@@ -23,6 +23,20 @@ test('sample loses a save on reload and the simulated fix supports save and unsa
   assert.equal(removed.result,'absent');
   assert.equal(removed.saved,false);
   assert.deepEqual(transition(removed,'reset'),start);
+});
+
+test('the count alone cannot distinguish a stale destination from its replacement', () => {
+  for (const [a,b] of [['braies','misurina'],['misurina','braies']]) {
+    const stale=checkReplacement(a,b,true);
+    const fresh=checkReplacement(a,b,false);
+    assert.equal(stale.countCorrect,true);
+    assert.equal(fresh.countCorrect,true);
+    assert.equal(stale.identityCorrect,false);
+    assert.equal(fresh.identityCorrect,true);
+    assert.deepEqual(stale.afterReload,[a]);
+    assert.deepEqual(fresh.afterReload,[b]);
+  }
+  assert.throws(()=>checkReplacement('braies','missing',true),/Unknown/);
 });
 
 test('each subset downloads as a valid MCP snapshot without leaking the solution', () => {

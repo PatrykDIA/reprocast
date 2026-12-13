@@ -7,8 +7,10 @@ import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import pkg from '../package.json' with { type: 'json' };
 
 const cli = fileURLToPath(new URL('../bin/repro.mjs', import.meta.url));
+const serverInfo = { name: pkg.name, version: pkg.version };
 const clientInfo = { name: 'test', version: '1.0' };
 const metadata = {
   'io.modelcontextprotocol/protocolVersion': '2026-07-28',
@@ -51,6 +53,7 @@ test('stdio legacy handshake exposes a single read-only tool and Markdown resour
     request('call', 'tools/call', call)
   ]);
   assert.equal(hello.result.protocolVersion, '2025-11-25');
+  assert.deepEqual(hello.result.serverInfo, serverInfo);
   assert.deepEqual(hello.result.capabilities, { resources: {}, tools: {} });
   assert.deepEqual(ping.result, {});
   assert.equal(tools.result.tools.length, 1);
@@ -78,7 +81,7 @@ test('modern discovery and direct calls serve only the selected bug pack', async
     request(5, 'tools/call', call)
   ]);
   assert.ok(discovery.result.supportedVersions.includes('2026-07-28'));
-  assert.equal(discovery.result._meta['io.modelcontextprotocol/serverInfo'].name, 'reprocast');
+  assert.deepEqual(discovery.result._meta['io.modelcontextprotocol/serverInfo'], serverInfo);
   assert.equal(tool.result.resultType, 'complete');
   assert.deepEqual(tool.result.structuredContent, pack);
   assert.equal(resource.result.cacheScope, 'private');

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import pkg from '../package.json' with { type: 'json' };
 
 const executable = fileURLToPath(new URL('../bin/repro.mjs', import.meta.url));
 
@@ -34,7 +35,8 @@ test('help is the default action and documents the data sent', () => {
   assert.match(help, /--dry-run/);
   assert.match(help, /OPENAI_API_KEY/);
   assert.equal(cli(['--help']), help);
-  assert.match(cli(['--version']), /^\d+\.\d+\.\d+/);
+  assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
+  assert.equal(cli(['--version']).trim(), pkg.version);
 });
 
 test('demo produces Markdown or machine-readable JSON without a key', () => {
@@ -42,6 +44,18 @@ test('demo produces Markdown or machine-readable JSON without a key', () => {
   assert.ok(report.title);
   assert.ok(Array.isArray(report.steps));
   assert.ok(cli(['demo']).includes(report.title));
+});
+
+test('the CLI puts the two-destination scenario in regression tests only', () => {
+  const { tests, ...report } = JSON.parse(cli(['demo', '--format', 'json']));
+  assert.doesNotMatch(JSON.stringify(report), /Lake Misurina/);
+  const swap = tests.find(line => line.includes('count is still 1'));
+  assert.match(swap, /only Lake Misurina is saved/);
+  assert.match(swap, /Lago di Braies is absent/);
+  const [observations, checks] = cli(['demo']).split('## Regression tests');
+  assert.match(observations, /00:08.*count is back to 0/);
+  assert.doesNotMatch(observations, /Lake Misurina/);
+  assert.ok(checks.includes(swap));
 });
 
 test('file output is exclusive and preflight checks run before analysis', t => {

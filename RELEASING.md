@@ -1,29 +1,55 @@
 # Releasing Reprocast
 
-The CLI, web app and MCP server ship together. The npm package is the primary distribution. The Python wheel includes the same JS files and a launcher. Both require Node.js 22.13 or newer on PATH. The Homebrew tap provides Node automatically.
+The CLI, web app and MCP server ship together. Set the release version once in `package.json`. The CLI, MCP server and Python wheel builder all read that value. The bug pack schema and MCP protocol have independent versions. The commands below use 0.3.0.
 
 ## Verify and build
 
-Use a clean checkout and run the following commands from its root with Node, Git, npm and Python 3.10+ available. Install setuptools 77 or newer and wheel in a build environment first. The wheel builder does not fetch packages.
+Start at the root of a clean checkout of the reviewed release commit with an empty or absent `dist` directory. Use Git, Node.js 22.13 or newer and a compatible npm CLI. For the Python launcher, use Python 3.10+ with pip, setuptools 77 or newer, wheel and Twine. The builder stages the runtime in a temporary directory and builds offline.
 
 ```sh
 node --test
-node bin/repro.mjs mcp --help
+node bin/repro.mjs --version
 node -e "require('node:fs').mkdirSync('dist',{recursive:true})"
 npm pack --ignore-scripts --pack-destination dist
+tar -tzf dist/reprocast-0.3.0.tgz
 python scripts/build-wheel.py
+python -m twine check dist/reprocast-0.3.0-py3-none-any.whl
+python -m zipfile -l dist/reprocast-0.3.0-py3-none-any.whl
+git archive --format=zip --prefix=reprocast-0.3.0/ -o dist/reprocast-0.3.0-source.zip HEAD
 ```
 
-Install each artifact in its own temporary environment. Run `reprocast --version`, `reprocast pack --notes example` and the [MCP smoke test](docs/mcp.md). Test screen and microphone permissions manually before claiming device support on a particular OS. Review the tarball and wheel for unintended files. Keep local recordings, transcripts, models and credentials out of releases.
+Inspect the file lists. Keep recordings, model weights, transcripts and credentials out of the release, apart from the fictional demo assets. Test the npm archive in a fresh prefix and the wheel in a new virtual environment. Both need Node on PATH.
+
+```sh
+npm install --prefix ./dist/npm-test --offline --no-audit --no-fund --ignore-scripts ./dist/reprocast-0.3.0.tgz
+node dist/npm-test/node_modules/reprocast/bin/repro.mjs --version
+node dist/npm-test/node_modules/reprocast/bin/repro.mjs pack --notes example
+python -m venv dist/wheel-test
+dist/wheel-test/bin/python -m pip install --no-index --no-deps dist/reprocast-0.3.0-py3-none-any.whl
+dist/wheel-test/bin/reprocast --version
+dist/wheel-test/bin/reprocast pack --notes example
+```
+
+On Windows, replace `dist/wheel-test/bin/` with `dist/wheel-test/Scripts/`. Check both launchers print `0.3.0` and return a JSON pack containing `example`. Exercise the [MCP example](docs/mcp.md) with each installed CLI. Verify capture permissions on any OS for which you claim device support.
+
+Hash the exact files to upload. This command writes a portable checksum file without including the test environments.
+
+```sh
+python -c "import hashlib, pathlib as p; d=p.Path('dist'); files=['reprocast-0.3.0.tgz','reprocast-0.3.0-py3-none-any.whl','reprocast-0.3.0-source.zip']; (d/'SHA256SUMS').write_text(''.join(hashlib.sha256((d/f).read_bytes()).hexdigest()+'  '+f+'\n' for f in files),encoding='ascii',newline='\n')"
+```
 
 ## Publish the verified files
 
-The initial GitHub project name is `PatrykDIA/Open-Source-Screen-Audio-Bug-Triage-CLI-Web-App`. The release links and package metadata target `PatrykDIA/reprocast`. Confirm the GitHub account and repository permissions first. Rename the original project in GitHub, change the origin to the new URL and push the reviewed commit to `main` without force.
+1. In [PatrykDIA/reprocast](https://github.com/PatrykDIA/reprocast), create the release at the exact tested commit with tag `v0.3.0`. Attach the three verified archives and `SHA256SUMS`. Check the public downloads against the checksums. Keep older demo links intact unless a replacement has been published.
+2. Verify the npm registry and account with `npm config get registry` and `npm whoami`. Review `npm publish ./dist/reprocast-0.3.0.tgz --access public --dry-run`. Keep the leading `./` on local archives. Publish the same bytes using `npm publish ./dist/reprocast-0.3.0.tgz --access public` and complete [npm verification](https://docs.npmjs.com/requiring-2fa-for-package-publishing-and-settings-modification/).
+3. Run `npm view reprocast@0.3.0 version dist.integrity dist-tags.latest --json --prefer-online`. Confirm the public version and latest tag. Compare the registry integrity string with the result of the command below. If the release is missing, recheck before taking further action. Avoid duplicate publishes.
 
-1. Create the GitHub release at the tested commit with tag `v0.2.0`. Attach the npm tarball, Python wheel, source ZIP, demo MP4 and `SHA256SUMS`. The Homebrew formula must match the exact SHA-256 of that tarball. A rebuilt archive can have different bytes. Update the checksum before releasing if necessary.
-2. Authenticate to npm and check `npm whoami`. Recheck name availability. Use `npm publish ./dist/reprocast-0.2.0.tgz --access public --dry-run` to review the local tarball. Keep the leading `./` so npm treats the argument as a file. Run `npm publish ./dist/reprocast-0.2.0.tgz --access public` and complete [npm's publishing verification](https://docs.npmjs.com/requiring-2fa-for-package-publishing-and-settings-modification/). Verify the public version and integrity.
-3. With a PyPI account and Twine in the build environment, run `python -m twine check dist/*.whl` and upload only the tested wheel with `python -m twine upload dist/reprocast-0.2.0-py3-none-any.whl`. Use the official [PyPI publishing instructions](https://packaging.python.org/en/latest/tutorials/packaging-projects/). Never commit credentials.
-4. The GitHub project itself is a [custom Homebrew tap](https://docs.brew.sh/How-to-Create-and-Maintain-a-Tap). Once the repository and release asset are public, check it on a Homebrew host.
+```sh
+node -e "console.log('sha512-'+require('node:crypto').createHash('sha512').update(require('node:fs').readFileSync('dist/reprocast-0.3.0.tgz')).digest('base64'))"
+```
+
+4. With PyPI publishing access, upload the tested wheel using `python -m twine upload dist/reprocast-0.3.0-py3-none-any.whl`. Follow the [PyPI publishing instructions](https://packaging.python.org/en/latest/tutorials/packaging-projects/). Verify the public wheel hash and install in a separate environment before advertising PyPI availability. Never commit credentials.
+5. Once the GitHub tarball is publicly downloadable, update `Formula/reprocast.rb` on the default branch to its release URL and SHA-256 from `SHA256SUMS`. The repository doubles as a [custom Homebrew tap](https://docs.brew.sh/How-to-Create-and-Maintain-a-Tap). Check on a fresh Homebrew host.
 
 ```sh
 brew tap patrykdia/reprocast https://github.com/PatrykDIA/reprocast.git

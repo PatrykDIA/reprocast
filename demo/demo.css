@@ -99,4 +99,17 @@ textarea{width:100%;height:240px;margin:.7rem 0}
 @media(max-width:1050px){.wrap{width:94%}.head{padding:.85rem 1rem}.surface{margin:0 1rem}.strip{padding:.9rem 1rem}.layout{gap:1rem}.mode button{padding:.3rem .52rem}.evidence,.detail{padding:1rem}.actions{gap:.35rem}.intro p{max-width:65ch}}
 @media(max-width:850px){.wrap{width:min(92%,640px)}.layout{grid-template-columns:1fr}.intro{align-items:start;padding:1.55rem 0;flex-wrap:wrap}.intro p{font-size:1rem}.division{display:none}nav{height:63px;gap:1rem}.feedback{align-items:start;flex-direction:column}.head{min-height:62px}#reset{min-height:36px}.intro h1{font-size:1.9rem}}
 @media(max-width:500px){.brand{font-size:1.16rem}.brand img{width:28px;height:28px}nav{gap:.75rem}.dark,.primary{padding:0 .72rem}.git svg,.dark svg,h2 svg{display:none}.head{padding:.82rem .8rem;flex-wrap:wrap}.head h2{font-size:1rem}.surface{margin:0 .76rem}.actions .light{font-size:.87rem;padding:0 .58rem}.mode button{font-size:.88rem;gap:.2rem}.tabs{gap:1rem;padding:0 1rem;justify-content:space-between}.tabs button{font-size:.89rem}.strip{font-size:.92rem;padding:.83rem;flex-wrap:wrap}.strip>div{flex:1 1 136px}.strip button{font-size:.87rem}.evidence button{padding:.47rem 0}.roamtop svg{width:22px}.location span svg{height:15px;width:15px}footer{flex-wrap:wrap}.feedback{padding:1.1rem}.caption{padding:.85rem 1rem}}
+#skip-check{margin-top:.85rem;display:flex;align-items:center;gap:.55rem}
+.lab{padding:1.4rem;margin-top:1.35rem;scroll-margin:1rem}
+.lab h2{font-size:1.28rem}
+.lab p{margin-top:.45rem}
+.variants{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin:1.2rem 0}
+.variants [aria-pressed=true]{background:var(--violet);color:#4a28bf;border-color:#ad98fb}
+#swap{margin-left:auto}
+#results{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:.85rem}
+#results div{font-size:.88rem;color:var(--soft);padding:.85rem 1rem;background:#f6f7fb;border-radius:10px}
+#results strong{display:block;font-size:1.04rem;color:#232943;margin-top:.15rem}
+#results [data-pass=true]{color:#076848}
+#results [data-pass=false]{color:#b72845}
+@media(max-width:650px){#results{grid-template-columns:1fr}#swap{width:100%}.variants .light{flex:1;padding:0 .5rem}.lab{padding:1rem}.variants button{white-space:normal}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -18,7 +18,9 @@ Give ordered reproduction steps without numbering. Cite concrete observations in
 For recordings, prefix observations with MM:SS when supported. Never invent timestamps.
 Use only relevant paths copied exactly from the supplied files in the files array.
 When facts are missing, say what is unknown, use empty lists where appropriate and ask focused follow-up questions.
-Suggest regression tests.
+Suggest regression tests with observable outcomes. When a collection should persist, check item identity after reload.
+Where applicable, replace one item with another while keeping the count unchanged. Assert the replacement is present and the original is absent.
+Keep hypothetical cases in tests and out of the observed evidence.
 ${mode === 'fix'
     ? 'In fix, explain the likely cause and propose a minimal change. Include a localized code snippet when supported by the supplied source.'
     : 'Keep the issue focused on reproduction. In fix, give a brief investigation or remediation suggestion.'}`;

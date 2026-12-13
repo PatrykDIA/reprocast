@@ -34,29 +34,34 @@ export const demoReport = {
     'Click the heart icon to save the destination.',
     'Refresh the page.',
   ],
-  expected: 'The destination stays saved and the heart remains filled.',
+  expected: 'Lago di Braies stays in the saved list and its heart remains filled after refresh.',
   actual: 'The heart returns to its empty state after the page reloads.',
   evidence: [
     '00:02 The heart fills red and the saved count rises to 1.',
     '00:08 After reload, the heart is empty and the count is back to 0.',
   ],
   files: ['src/lib/saved.ts', 'src/components/SaveButton.tsx'],
-  fix: `The saved IDs live in a module-level Set. Each page load creates a new, empty Set. For this browser-only app, restore the IDs from local storage and save the updated list after every toggle.
+  fix: `The saved IDs live in a module-level Set. Each page load creates a new, empty Set. For this browser-only app, restore the IDs from local storage and save the updated list after every toggle. Two different lists can have the same count, so check which IDs survive a reload.
 
 ` + '```ts\n' + `const key = 'roam.saved';
 const saved = new Set<string>(
   JSON.parse(localStorage.getItem(key) ?? '[]')
 );
 
+export function isSaved(id: string) {
+  return saved.has(id);
+}
+
 export function toggleSaved(id: string) {
   if (saved.has(id)) saved.delete(id);
   else saved.add(id);
   localStorage.setItem(key, JSON.stringify([...saved]));
 }
-` + '```\n\n' + 'Keep isSaved unchanged. Handle blocked storage and malformed values before shipping.',
+` + '```\n\n' + 'Handle blocked storage and malformed values before shipping.',
   tests: [
-    'Save a destination, reload and verify that the heart is still filled.',
-    'Unsave the destination and confirm it stays removed after reload.',
+    'Start with an empty list. Save Lago di Braies, reload and verify its ID is saved and its heart is filled.',
+    'Unsave Lago di Braies and save Lake Misurina. Reload and verify that only Lake Misurina is saved. Check that Lago di Braies is absent even though the count is still 1.',
+    'Unsave Lake Misurina, reload and verify that both destinations are absent.',
     'Verify that blocked storage shows an error without crashing the page.',
   ],
   questions: ['Should saved destinations sync across signed-in devices?'],
