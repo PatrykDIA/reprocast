@@ -1,0 +1,49 @@
+name: Field test
+description: Share a specific result or confusing step from the interactive demo, CLI or MCP.
+title: "[Field test] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use the [fictional sample](https://github.com/PatrykDIA/reprocast/blob/main/CONTRIBUTING.md#try-one-task) and report only what you tried. A partial test is useful.
+
+        **This issue will be public.** Leave out recordings, screenshots, private code, transcripts, raw logs, credentials, user names and local paths. Describe the result in your own words.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: What did you try?
+      options:
+        - Interactive browser demo
+        - CLI
+        - MCP client
+        - Local web workspace
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: What was your setup?
+      description: Include your OS and browser or MCP client version. For local commands, add Node.js and Reprocast versions if known.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can someone repeat your test?
+      description: List the controls, keys or command you used with the fictional sample. Include the last step you reached.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened?
+      description: |
+        Give one concrete observation. For the demo, compare the count before and after Reload app or check the files in the download.
+        For the CLI, describe the output or a short sanitized error. For MCP, say whether the tool appeared and which sample paths it returned.
+    validations:
+      required: true
+  - type: textarea
+    id: followup
+    attributes:
+      label: What else would help us understand the result?
+      description: If you tried a workaround or another setup, tell us what changed. You can also suggest wording for a confusing step.

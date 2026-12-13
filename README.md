@@ -2,7 +2,11 @@
 
 Turn a screen recording and your narration into bug context a coding agent can read. Transcribe speech locally, select source files, then review one snapshot before sharing it over MCP.
 
-[Watch the 26-second demo](https://github.com/PatrykDIA/reprocast/releases/download/v0.2.0/reprocast-demo.mp4) · [Inspect the example on GitHub](docs/try.md) · [Download v0.2.0](https://github.com/PatrykDIA/reprocast/releases/tag/v0.2.0)
+**[Try the interactive demo](https://reprocast-demo.patryk2igielski.chatgpt.site)** · [Watch the 26-second video](https://github.com/PatrykDIA/reprocast/releases/download/v0.2.0/reprocast-demo.mp4) · [Download v0.2.0](https://github.com/PatrykDIA/reprocast/releases/tag/v0.2.0)
+
+In the browser demo, save a place and reload the sample app. Inspect the two source files, try a simulated fix or export a JSON snapshot. Everything uses fictional data. No installation, recording or API key is needed. You can also [inspect the example on GitHub](docs/try.md).
+
+[Share a field test](https://github.com/PatrykDIA/reprocast/issues/new?template=field-test.yml) with your browser or client, what you tried and the result. For a first patch, see [two small contributions](CONTRIBUTING.md#two-small-first-contributions).
 
 ## Try it in a minute
 
@@ -33,6 +37,8 @@ To install from the GitHub release, download [reprocast-0.2.0.tgz](https://githu
 </details>
 
 ## Share a reviewed snapshot with Codex
+
+For the fictional example, run `codex mcp add reprocast-demo -- reprocast mcp --demo` after the npm install. In a fresh session ask Codex to call `get_bug_context` and identify the two files. To remove this example, use `codex mcp remove reprocast-demo`. See the [MCP guide](docs/mcp.md) for details.
 
 The CLI and stdio MCP server have no runtime npm dependencies. The examples below use a source checkout. With the global CLI installed, replace `node bin/repro.mjs` with `reprocast` and select a source file in your own project.
 
@@ -126,6 +132,8 @@ Run `node bin/repro.mjs --help` for all flags. Repeat `--file` to choose several
 - **Outputs** — Review generated Markdown for sensitive content, links and incorrect claims before rendering or posting. No patch is applied and no issue is published automatically.
 
 ## Development
+
+To build the interactive site from the same sample as the MCP server, run `node scripts/build-demo.mjs`. Serve the resulting `dist/demo` folder with a static web server. The build copies only the demo assets and shared modules.
 
 ```sh
 node --test
