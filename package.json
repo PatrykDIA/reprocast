@@ -1,0 +1,19 @@
+{
+  "name": "reprocast",
+  "version": "0.2.0",
+  "license": "MIT",
+  "description": "Capture bugs, transcribe locally and give coding agents a reviewed snapshot over MCP.",
+  "keywords": ["mcp", "codex", "cli", "bug-report", "whisper", "screen-recording"],
+  "files": ["bin/repro.mjs", "src/*.mjs", "public/*.mjs", "public/index.html", "public/styles.css", "public/logo.svg", "public/sample.webm", "docs/*.md", "CONTRIBUTING.md", "Start Reprocast.cmd"],
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "bin": { "reprocast": "bin/repro.mjs" },
+  "scripts": {
+    "start": "node bin/repro.mjs serve",
+    "test": "node --test",
+    "demo": "node bin/repro.mjs demo"
+  },
+  "repository": { "type": "git", "url": "git+https://github.com/PatrykDIA/reprocast.git" },
+  "bugs": { "url": "https://github.com/PatrykDIA/reprocast/issues" },
+  "publishConfig": { "access": "public" }
+}

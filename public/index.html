@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reprocast · Bug triage</title>
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/styles.css">
+<script src="/app.mjs" type="module"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="wrap">
+    <div class="brand"><img src="/logo.svg" alt="" width="34" height="34">Reprocast</div>
+    <a class="active" href="#workspace" data-icon="workspace">Workspace</a>
+    <button id="history" class="plain" data-icon="history">History</button>
+    <span class="spacer"></span>
+    <button id="guide" class="plain" data-icon="terminal" aria-label="CLI guide"><span>CLI guide</span></button>
+    <button id="settings" class="plain" data-icon="settings" aria-label="Settings" title="Settings"></button>
+  </nav>
+</header>
+<main class="wrap" id="workspace">
+  <div class="intro">
+    <div><h1>Bug triage</h1><p>Turn a recording and code context into a structured bug report.</p></div>
+    <button class="primary" id="reset" data-icon="plus">New triage</button>
+  </div>
+  <div class="columns">
+    <section class="panel">
+      <div class="panel-head">
+        <h2 data-icon="video">Recording</h2>
+        <span class="tag sample" id="sample">Example</span>
+        <button class="small" id="upload" data-icon="upload">Replace</button>
+      </div>
+      <div class="media-area" id="media-area">
+        <div id="empty" hidden>
+          <button id="browse" class="plain"><span data-icon="upload"></span>Drop a recording or browse files</button>
+          <p>Video or audio · Up to 50 MiB</p>
+          <div class="actions">
+            <button class="small" id="screen" data-icon="screen">Record screen</button>
+            <button class="small" id="mic" data-icon="mic">Record audio</button>
+          </div>
+          <button id="stop" hidden>Stop recording</button>
+        </div>
+        <input id="media" hidden type="file" accept=".mp4,.webm,.mov,.mp3,.wav,.m4a,.weba,.ogg">
+        <div id="player">
+          <video id="video" preload="auto" playsinline aria-label="Recording preview"></video>
+          <div id="audio-art" hidden data-icon="mic">Audio note</div>
+          <button class="center" id="center" data-icon="play" aria-label="Play recording"></button>
+          <div id="controls">
+            <button class="plain" id="play" aria-label="Play" data-icon="play"></button>
+            <span id="time">0:00 / 0:12</span>
+            <input type="range" min="0" max="12" step=".01" value="0" aria-label="Seek recording" id="seek">
+            <button class="plain" id="volume" aria-label="Mute" data-icon="volume"></button>
+            <button class="plain" id="full" aria-label="Toggle fullscreen" data-icon="full"></button>
+          </div>
+        </div>
+        <div id="filename"><span id="name" data-icon="film"></span><span id="bytes"></span>
+          <button id="remove" class="plain" aria-label="Remove recording" data-icon="close"></button>
+        </div>
+      </div>
+      <div class="inputs">
+        <div class="row"><h3 data-icon="branch">Repository context</h3>
+          <button class="plain accent" id="add" data-icon="plus">Add files</button></div>
+        <input id="files" type="file" hidden multiple>
+        <div id="context"></div>
+        <label for="notes" data-icon="notes">Additional notes</label>
+        <textarea id="notes" maxlength="12000" rows="3" placeholder="Describe what happened and what you expected…"></textarea>
+        <div class="generate">
+          <select id="mode" aria-label="Report type"><option value="issue">Bug report</option><option value="fix">Report + fix</option></select>
+          <button class="primary" id="run" data-icon="spark">Generate report</button>
+        </div>
+        <p id="privacy"></p>
+      </div>
+    </section>
+    <section class="panel result" aria-label="Report">
+      <div class="panel-head">
+        <h2 data-icon="file">Issue draft</h2>
+        <span class="spacer"></span>
+        <button id="copy" class="small" data-icon="copy">Copy<span>Markdown</span></button>
+        <button id="export" class="small" data-icon="download" aria-label="Download report" title="Download report"></button>
+      </div>
+      <div class="tabs" id="tabs">
+        <button class="plain" data-tab="overview" data-icon="list">Overview</button>
+        <button class="plain" data-tab="fix" data-icon="wrench">Suggested fix</button>
+        <button class="plain" data-tab="markdown" data-icon="code">Markdown</button>
+      </div>
+      <article id="content" aria-live="polite"></article>
+    </section>
+  </div>
+</main>
+<dialog id="dialog">
+  <div class="row"><h2 id="modal-title"></h2><button id="dismiss" class="plain" aria-label="Close" data-icon="close"></button></div>
+  <div id="modal-body"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

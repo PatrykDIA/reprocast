@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reprocast"
+dynamic = ["version"]
+description = "Local-first bug capture and MCP context for coding agents. Requires Node.js 22.13+."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.urls]
+Repository = "https://github.com/PatrykDIA/reprocast"
+Issues = "https://github.com/PatrykDIA/reprocast/issues"
+
+[project.scripts]
+reprocast = "reprocast:main"
+
+[tool.setuptools]
+packages = ["reprocast"]
+
+[tool.setuptools.dynamic]
+version = {file = "VERSION"}
+
+[tool.setuptools.package-data]
+reprocast = ["app/package.json", "app/bin/*.mjs", "app/src/*.mjs", "app/public/*"]
